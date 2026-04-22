@@ -169,4 +169,5 @@ export const updateQuantity = async (req, res) => {
       message: "Error updating quantity"
     });
   }
+ 
 };

@@ -5,10 +5,14 @@ import productRouter from './routes/product.routes.js'
 import userRouter from './routes/user.routes.js'
 import orderRouter from './routes/order.routes.js'
 import cardRouter from './routes/card.routes.js'
+import { swaggerUi, swaggerSpec } from "./config/swagger.js";
 dotenv.config()
 
 const app = express()
 app.use(express.json());
+
+// swagger add karava mate middelware lakhiyu 6e.
+app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
 app.use("/api/product",productRouter)
 app.use("/api/user",userRouter)
